@@ -171,6 +171,7 @@ typedef enum {
 	SL_DIFFUSE,
 	SL_SPECULAR,
 	SL_COVERAGE,
+	SL_CUSTOM,
 } stageLighting_t;
 
 // cross-blended terrain textures need to modulate the color by
@@ -208,6 +209,7 @@ typedef struct {
 	colorStage_t		vertexColorMask;
 	bool				ignoreAlphaTest;	// this stage should act as translucent, even
 											// if the surface is alpha tested
+	bool				writeDepth;
 	float				privatePolygonOffset;	// a per-stage polygon offset
 
 	newShaderStage_t	*newStage;			// vertex / fragment program based stage
@@ -263,7 +265,8 @@ typedef enum {
 	MF_FORCESHADOWS				= BIT(3),
 	MF_NOSELFSHADOW				= BIT(4),
 	MF_NOPORTALFOG				= BIT(5),	// this fog volume won't ever consider a portal fogged out
-	MF_EDITOR_VISIBLE			= BIT(6)	// in use (visible) per editor
+	MF_EDITOR_VISIBLE			= BIT(6),	// in use (visible) per editor
+	MF_CUSTOM_LIGHT_INTERACTION	= BIT(7)	// custom light interaction
 } materialFlags_t;
 
 // contents flags, NOTE: make sure to keep the defines in doom_defs.script up to date with these!
